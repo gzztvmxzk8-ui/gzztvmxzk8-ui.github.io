@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ahmed Khirawi | Electrical & Embedded Systems Engineer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Engineering portfolio of Ahmed Khirawi, Electrical & Embedded Systems Engineer specializing in embedded systems, power electronics, and high-voltage design." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-alt: #0b1021;
+      --card: #0f172a;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --accent-2: #a855f7;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: rgba(148, 163, 184, 0.2);
+      --radius-lg: 18px;
+      --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.6);
+      --max-width: 1100px;
+    }
+
+    /* Light theme overrides */
+    html[data-theme="light"] {
+      --bg: #f4f4f5;
+      --bg-alt: #ffffff;
+      --card: #ffffff;
+      --accent: #0284c7;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --accent-2: #7c3aed;
+      --text: #020617;
+      --muted: #6b7280;
+      --border: rgba(148, 163, 184, 0.4);
+      --shadow-soft: 0 10px 25px rgba(15, 23, 42, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top, #0b1120 0, #020617 40%, #000 100%);
+      color: var(--text);
+      scroll-behavior: smooth;
+    }
+
+    html[data-theme="light"] body {
+      background: radial-gradient(circle at top, #e5f3ff 0, #f4f4f5 40%, #e5e7eb 100%);
+    }
+
+    body {
+      padding-bottom: 4rem;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(to bottom, rgba(2, 6, 23, 0.95), rgba(2, 6, 23, 0.8), transparent);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.9);
+    }
+
+    html[data-theme="light"] header {
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0.96), rgba(248, 250, 252, 0.85), transparent);
+      border-bottom-color: rgba(148, 163, 184, 0.5);
+    }
+
+    .nav-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0.8rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--muted);
+    }
+
+    .logo-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #f9fafb, var(--accent));
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.8);
+    }
+
+    nav ul {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      font-size: 0.9rem;
+    }
+
+    nav a {
+      color: var(--muted);
+      font-weight: 500;
+      position: relative;
+      padding-bottom: 0.2rem;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0%;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.22s ease-out;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .theme-toggle {
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.6rem;
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--muted);
+      cursor: pointer;
+      transition: background 0.15s ease-out, transform 0.15s ease-out, box-shadow 0.15s ease-out;
+    }
+
+    html[data-theme="light"] .theme-toggle {
+      background: rgba(248, 250, 252, 0.9);
+    }
+
+    .theme-toggle:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 18px rgba(15, 23, 42, 0.45);
+    }
+
+    .theme-toggle-icon {
+      font-size: 0.9rem;
+    }
+
+    /* Layout */
+    main {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1.5rem 1rem 0;
+    }
+
+    section {
+      margin-top: 3rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 1.3rem;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #e5e7eb;
+    }
+
+    html[data-theme="light"] .section-title {
+      color: #020617;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Hero + headshot */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3.4fr) minmax(260px, 2.2fr);
+      gap: 2.2rem;
+      margin-top: 2rem;
+      align-items: center;
+    }
+
+    .hero-left h1 {
+      font-size: clamp(2.2rem, 4vw, 2.9rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-gradient {
+      background: linear-gradient(120deg, #e5e7eb, #bae6fd, #e9d5ff);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    html[data-theme="light"] .hero-gradient {
+      background: linear-gradient(120deg, #020617, #0f172a, #4f46e5);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-title-tagline {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 34rem;
+    }
+
+    .hero-chips {
+      margin-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .chip {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: #cbd5f5;
+      background: radial-gradient(circle at 10% 0, rgba(56, 189, 248, 0.16), rgba(15, 23, 42, 0.7));
+    }
+
+    html[data-theme="light"] .chip {
+      color: #0f172a;
+      background: radial-gradient(circle at 10% 0, rgba(56, 189, 248, 0.2), #e5f4ff);
+    }
+
+    .hero-meta {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .hero-meta span {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .hero-meta-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #64748b;
+    }
+
+    .hero-meta-value {
+      font-weight: 500;
+      color: #e5e7eb;
+    }
+
+    html[data-theme="light"] .hero-meta-value {
+      color: #020617;
+    }
+
+    .hero-links {
+      margin-top: 1.7rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+    }
+
+    .btn-primary,
+    .btn-ghost {
+      font-size: 0.9rem;
+      padding: 0.55rem 1.1rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      background: transparent;
+      transition: transform 0.16s ease-out, box-shadow 0.16s ease-out, background 0.16s ease-out, border-color 0.16s ease-out;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #020617;
+      font-weight: 600;
+      box-shadow: 0 16px 30px rgba(56, 189, 248, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 22px 45px rgba(56, 189, 248, 0.4);
+    }
+
+    .btn-ghost {
+      border-color: rgba(148, 163, 184, 0.5);
+      color: #cbd5f5;
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    html[data-theme="light"] .btn-ghost {
+      background: #ffffff;
+      color: #0f172a;
+    }
+
+    .btn-ghost:hover {
+      transform: translateY(-1px);
+      background: rgba(15, 23, 42, 1);
+      border-color: rgba(148, 163, 184, 0.9);
+    }
+
+    html[data-theme="light"] .btn-ghost:hover {
+      background: #f9fafb;
+    }
+
+    .btn-icon {
+      font-size: 1rem;
+      opacity: 0.8;
+    }
+
+    /* Hero right card / headshot */
+    .hero-right {
+      border-radius: 22px;
+      padding: 1.2rem 1.2rem 1.3rem;
+      background:
+        radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.22), transparent 60%),
+        radial-gradient(circle at 100% 100%, rgba(168, 85, 247, 0.25), transparent 55%),
+        linear-gradient(145deg, rgba(15, 23, 42, 0.96), #020617);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    html[data-theme="light"] .hero-right {
+      background:
+        radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.18), transparent 60%),
+        radial-gradient(circle at 100% 100%, rgba(168, 85, 247, 0.18), transparent 55%),
+        linear-gradient(145deg, #ffffff, #f9fafb);
+    }
+
+    .headshot-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .headshot-ring {
+      width: 70px;
+      height: 70px;
+      border-radius: 999px;
+      padding: 3px;
+      background: conic-gradient(from 220deg, var(--accent), var(--accent-2), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .headshot {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      object-fit: cover;
+      background: radial-gradient(circle at 30% 30%, #111827, #020617);
+      display: block;
+    }
+
+    .headshot-fallback {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #e5e7eb;
+    }
+
+    .headshot-text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .headshot-name {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .headshot-role {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      color: #cbd5f5;
+      width: fit-content;
+    }
+
+    html[data-theme="light"] .badge {
+      background: rgba(248, 250, 252, 0.9);
+      color: #0f172a;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #bbf7d0, #22c55e);
+      box-shadow: 0 0 16px rgba(34, 197, 94, 0.9);
+    }
+
+    .hero-right h2 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-top: 0.2rem;
+    }
+
+    .hero-right p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .hero-right-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.7rem;
+      margin-top: 0.3rem;
+    }
+
+    .metric {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 16px;
+      padding: 0.55rem 0.6rem;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+    }
+
+    html[data-theme="light"] .metric {
+      background: #f9fafb;
+    }
+
+    .metric-label {
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .metric-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-top: 0.2rem;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.4rem;
+    }
+
+    .pill {
+      font-size: 0.7rem;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: #cbd5f5;
+    }
+
+    html[data-theme="light"] .pill {
+      background: #ffffff;
+      color: #0f172a;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .card {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.96));
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      padding: 1rem 1rem 1.1rem;
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.8);
+    }
+
+    html[data-theme="light"] .card {
+      background: #ffffff;
+      box-shadow: 0 10px 22px rgba(148, 163, 184, 0.3);
+    }
+
+    .card h3 {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #d1d5db;
+      margin-bottom: 0.5rem;
+    }
+
+    html[data-theme="light"] .card h3 {
+      color: #111827;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.3rem;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: #e5e7eb;
+    }
+
+    html[data-theme="light"] .tag {
+      background: #f9fafb;
+      color: #020617;
+    }
+
+    /* Experience */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: minmax(0, 2.8fr) minmax(0, 3.2fr);
+      gap: 1rem;
+      padding: 1rem;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.09), transparent 65%), #020617;
+    }
+
+    .timeline-item:nth-child(2) {
+      background: radial-gradient(circle at bottom right, rgba(168, 85, 247, 0.12), transparent 65%), #020617;
+    }
+
+    html[data-theme="light"] .timeline-item {
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.08), transparent 65%), #ffffff;
+    }
+
+    .timeline-role {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.1rem;
+    }
+
+    .timeline-company {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .timeline-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+
+    .timeline-bullets {
+      margin-left: 1rem;
+      margin-top: 0.4rem;
+      font-size: 0.88rem;
+      color: #d1d5db;
+    }
+
+    html[data-theme="light"] .timeline-bullets {
+      color: #111827;
+    }
+
+    .timeline-bullets li {
+      margin-bottom: 0.3rem;
+    }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1rem;
+    }
+
+    .project-card {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), #020617);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      padding: 1rem 1rem 1.1rem;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    html[data-theme="light"] .project-card {
+      background: #ffffff;
+    }
+
+    .project-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #9ca3af;
+      margin-bottom: 0.2rem;
+    }
+
+    .project-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.1rem;
+    }
+
+    .project-role {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .project-desc {
+      font-size: 0.86rem;
+      color: #d1d5db;
+      line-height: 1.5;
+      margin-bottom: 0.4rem;
+    }
+
+    html[data-theme="light"] .project-desc {
+      color: #111827;
+    }
+
+    .project-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .tech-pill {
+      font-size: 0.7rem;
+      padding: 0.16rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      color: #cbd5f5;
+    }
+
+    html[data-theme="light"] .tech-pill {
+      background: #f9fafb;
+      color: #020617;
+    }
+
+    .project-footer {
+      margin-top: 0.3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .project-badge {
+      font-size: 0.7rem;
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.13);
+      border: 1px solid rgba(34, 197, 94, 0.5);
+      color: #bbf7d0;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      margin-top: 0.2rem;
+    }
+
+    .project-link-btn {
+      font-size: 0.74rem;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: rgba(15, 23, 42, 0.9);
+      color: #e5e7eb;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      cursor: pointer;
+      transition: background 0.15s ease-out, transform 0.15s ease-out;
+    }
+
+    html[data-theme="light"] .project-link-btn {
+      background: #f9fafb;
+      color: #020617;
+    }
+
+    .project-link-btn:hover {
+      transform: translateY(-1px);
+      background: rgba(15, 23, 42, 1);
+    }
+
+    html[data-theme="light"] .project-link-btn:hover {
+      background: #e5e7eb;
+    }
+
+    .project-link-icon {
+      font-size: 0.8rem;
+    }
+
+    /* Contact */
+    .contact-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 2fr);
+      gap: 1.4rem;
+      padding: 1.2rem 1.2rem 1.4rem;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background:
+        radial-gradient(circle at top, rgba(56, 189, 248, 0.15), transparent 60%),
+        linear-gradient(145deg, #020617, #020617);
+    }
+
+    html[data-theme="light"] .contact-card {
+      background:
+        radial-gradient(circle at top, rgba(56, 189, 248, 0.14), transparent 60%),
+        #ffffff;
+    }
+
+    .contact-card p {
+      font-size: 0.9rem;
+      color: #cbd5f5;
+      line-height: 1.6;
+      margin-top: 0.3rem;
+    }
+
+    html[data-theme="light"] .contact-card p {
+      color: #111827;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-top: 0.8rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .contact-details span {
+      display: flex;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    .contact-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #64748b;
+    }
+
+    .contact-value a {
+      color: #e5e7eb;
+    }
+
+    html[data-theme="light"] .contact-value a {
+      color: #020617;
+    }
+
+    footer {
+      max-width: var(--max-width);
+      margin: 2rem auto 0;
+      padding: 0 1rem;
+      font-size: 0.78rem;
+      color: #6b7280;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    footer span strong {
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
+    html[data-theme="light"] footer span strong {
+      color: #020617;
+    }
+
+    /* Responsive */
+    @media (max-width: 880px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-right {
+        order: -1;
+      }
+
+      .timeline-item {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .contact-card {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      nav ul {
+        display: none;
+      }
+
+      main {
+        padding-top: 1.3rem;
+      }
+
+      .hero-left h1 {
+        font-size: 2rem;
+      }
+
+      .hero-title-tagline {
+        font-size: 0.95rem;
+      }
+
+      .contact-card {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <div class="nav-left">
+        <div class="logo">
+          <span class="logo-dot"></span>
+          <span>Ahmed&nbsp;Khirawi</span>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:0.75rem;">
+        <nav>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <button class="theme-toggle" id="theme-toggle" type="button">
+          <span class="theme-toggle-icon" id="theme-toggle-icon">☾</span>
+          <span class="theme-toggle-label" id="theme-toggle-label">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="about">
+      <div class="hero-left">
+        <h1><span class="hero-gradient">Electrical & Embedded Systems Engineer</span></h1>
+        <p class="hero-title-tagline">
+          I design and build reliable systems at the intersection of
+          <strong>embedded computing</strong>, <strong>power electronics</strong>, and
+          <strong>controls</strong> — from high-voltage converters to ML-powered edge devices.
+        </p>
+
+        <div class="hero-chips">
+          <span class="chip">Embedded Systems</span>
+          <span class="chip">High-Voltage & Converters</span>
+          <span class="chip">BMS & Building Automation</span>
+          <span class="chip">Signal Processing & ML</span>
+          <span class="chip">Raspberry Pi / MSP432</span>
+        </div>
+
+        <div class="hero-meta">
+          <span>
+            <span class="hero-meta-label">Location</span>
+            <span class="hero-meta-value">Dallas, TX · U.S. Citizen</span>
+          </span>
+          <span>
+            <span class="hero-meta-label">Degree</span>
+            <span class="hero-meta-value">B.S. Electrical Engineering, UTD (May 2026)</span>
+          </span>
+          <span>
+            <span class="hero-meta-label">Core Domains</span>
+            <span class="hero-meta-value">Embedded · Power · Controls · IoT</span>
+          </span>
+        </div>
+
+        <div class="hero-links">
+          <a href="#projects" class="btn-primary">
+            View Projects
+            <span class="btn-icon">↗</span>
+          </a>
+          <a href="#contact" class="btn-ghost">
+            Contact Me
+          </a>
+        </div>
+      </div>
+
+      <aside class="hero-right">
+        <div class="headshot-wrapper">
+          <div class="headshot-ring">
+            <!-- Replace "headshot.jpg" with your actual image file name in the repo -->
+            <img src="headshot.jpg" alt="Headshot of Ahmed Khirawi" class="headshot" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="headshot-fallback" style="display:none;">AK</div>
+          </div>
+          <div class="headshot-text">
+            <div class="headshot-name">Ahmed Khirawi</div>
+            <div class="headshot-role">Electrical & Embedded Systems Engineer</div>
+          </div>
+        </div>
+
+        <div class="badge" style="margin-top:0.6rem;">
+          <span class="badge-dot"></span>
+          Available for full-time roles
+        </div>
+        <h2>Designing real hardware that ships, runs, and recovers from faults.</h2>
+        <p>
+          I’ve worked on stadium-scale building management systems, rooftop solar,
+          high-voltage amplifier & converter design, and edge AI projects using Raspberry Pi
+          and microcontrollers. I like problems where hardware, software, and safety all matter.
+        </p>
+
+        <div class="hero-right-grid">
+          <div class="metric">
+            <div class="metric-label">Education</div>
+            <div class="metric-value">B.S. EE – UTD</div>
+            <div class="pill-row">
+              <span class="pill">GPA 3.52 / 4.0</span>
+              <span class="pill">Power & Embedded Focus</span>
+            </div>
+          </div>
+
+          <div class="metric">
+            <div class="metric-label">Prior Experience</div>
+            <div class="metric-value">BMS & Solar</div>
+            <div class="pill-row">
+              <span class="pill">Al Janoub FIFA Stadium</span>
+              <span class="pill">Rooftop PV Install</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <div class="section-header">
+        <h2 class="section-title">Skills</h2>
+        <p class="section-subtitle">What I work with day-to-day.</p>
+      </div>
+
+      <div class="skills-grid">
+        <div class="card">
+          <h3>Electrical & Power Systems</h3>
+          <p style="font-size:0.85rem;color:var(--text);opacity:0.85;margin-bottom:0.4rem;">
+            From motor drives and transformers to high-voltage converters.
+          </p>
+          <div class="tag-list">
+            <span class="tag">AC/DC Motors</span>
+            <span class="tag">Transformers</span>
+            <span class="tag">HV Amplifiers</span>
+            <span class="tag">DC-DC Converters</span>
+            <span class="tag">Protection & Relays</span>
+            <span class="tag">BMS & DDC Panels</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Embedded & Control</h3>
+          <p style="font-size:0.85rem;color:var(--text);opacity:0.85;margin-bottom:0.4rem;">
+            Embedded Linux, microcontrollers, and real-time signals.
+          </p>
+          <div class="tag-list">
+            <span class="tag">Raspberry Pi</span>
+            <span class="tag">MSP432</span>
+            <span class="tag">PLC Programming</span>
+            <span class="tag">BACnet</span>
+            <span class="tag">GPIO / UART / SPI / I²C</span>
+            <span class="tag">Verilog</span>
+            <span class="tag">C++ / Python</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Signal, ML & Tooling</h3>
+          <p style="font-size:0.85rem;color:var(--text);opacity:0.85;margin-bottom:0.4rem;">
+            Turning data into decisions on the edge.
+          </p>
+          <div class="tag-list">
+            <span class="tag">FFT & Mel Spectrograms</span>
+            <span class="tag">Self-Supervised Anomaly Detection</span>
+            <span class="tag">Facial Recognition Pipelines</span>
+            <span class="tag">MATLAB</span>
+            <span class="tag">LTspice</span>
+            <span class="tag">AutoCAD</span>
+            <span class="tag">Vivado</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+      <div class="section-header">
+        <h2 class="section-title">Experience</h2>
+        <p class="section-subtitle">Field-tested, not just simulated.</p>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div>
+            <div class="timeline-role">Building Management System Technician</div>
+            <div class="timeline-company">Arabian Control & Switchgear · Doha, Qatar</div>
+            <div class="timeline-meta">Dec 2019 – Jan 2021 · Al Janoub 2022 FIFA Stadium</div>
+          </div>
+          <div>
+            <ul class="timeline-bullets">
+              <li>Monitored and controlled electrical, mechanical, and HVAC equipment from a centralized BMS workstation in a World Cup stadium.</li>
+              <li>Performed preventative maintenance using clamp meters and multimeters; diagnosed signal-level faults in lighting, motor, and HVAC systems.</li>
+              <li>Wired and installed direct digital control (DDC) systems and programmed PLC logic for residential and commercial projects.</li>
+              <li>Collaborated with engineers and foremen to cut preventive maintenance job time by ~50% through better diagnostics and workflow.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div>
+            <div class="timeline-role">Solar Installer</div>
+            <div class="timeline-company">The Real Bradys LLC · Dallas, TX</div>
+            <div class="timeline-meta">Aug 2023 – Oct 2023</div>
+          </div>
+          <div>
+            <ul class="timeline-bullets">
+              <li>Installed and wired residential rooftop PV systems with a focus on safety, performance, and NEC compliance.</li>
+              <li>Mapped panel layouts based on roof geometry and shading conditions to maximize energy yield.</li>
+              <li>Explained system operation and basic troubleshooting to homeowners, maintaining strong customer relationships.</li>
+              <li>Worked at heights under OSHA safety standards and coordinated with crews to deliver projects on time.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <div class="section-header">
+        <h2 class="section-title">Projects</h2>
+        <p class="section-subtitle">Selected work across embedded, power, and AI.</p>
+      </div>
+
+      <div class="projects-grid">
+        <!-- EchoWAV -->
+        <article class="project-card">
+          <div class="project-label">Senior Design · UTD</div>
+          <div class="project-title">EchoWAV – Audio-Based Server Room Fault Detection</div>
+          <div class="project-role">Embedded & ML Systems Engineer</div>
+          <p class="project-desc">
+            Real-time fault detection system for server rooms using microphones, temperature sensing, and self-supervised learning on Mel spectrograms. Designed to detect abnormal acoustic signatures from fans, drives, and equipment without labeled datasets.
+          </p>
+          <div class="project-tech">
+            <span class="tech-pill">Raspberry Pi</span>
+            <span class="tech-pill">Python</span>
+            <span class="tech-pill">FFT / Mel</span>
+            <span class="tech-pill">Self-Supervised ML</span>
+            <span class="tech-pill">GPIO / LEDs</span>
+            <span class="tech-pill">Web Dashboard</span>
+          </div>
+          <div class="project-links">
+            <!-- Replace # with your real GitHub/demo links -->
+            <a class="project-link-btn" href="https://github.com/YOUR-USERNAME/echowav" target="_blank" rel="noopener noreferrer">
+              <span class="project-link-icon">📦</span> View Code
+            </a>
+            <a class="project-link-btn" href="https://YOUR-DEMO-LINK.com" target="_blank" rel="noopener noreferrer">
+              <span class="project-link-icon">🌐</span> Live Demo
+            </a>
+          </div>
+          <div class="project-footer">
+            <span class="project-badge">Edge ML · Fault Detection</span>
+            <span>Aug 2025 – Dec 2025</span>
+          </div>
+        </article>
+
+        <!-- Edge Facial Recognition -->
+        <article class="project-card">
+          <div class="project-label">Embedded Systems & AI</div>
+          <div class="project-title">Edge-Based Facial Recognition with Agentic AI</div>
+          <div class="project-role">Embedded & Computer Vision Developer</div>
+          <p class="project-desc">
+            Built a real-time facial recognition system running on the edge using camera input and pre-computed encodings. An agentic AI layer manages recognition events, triggers GPIO-based hardware feedback, and exposes a web interface for configuration and monitoring.
+          </p>
+          <div class="project-tech">
+            <span class="tech-pill">Python</span>
+            <span class="tech-pill">OpenCV</span>
+            <span class="tech-pill">Face Encodings</span>
+            <span class="tech-pill">Agentic AI</span>
+            <span class="tech-pill">GPIO</span>
+            <span class="tech-pill">Web UI</span>
+          </div>
+          <div class="project-links">
+            <a class="project-link-btn" href="https://github.com/YOUR-USERNAME/edge-face-recognition" target="_blank" rel="noopener noreferrer">
+              <span class="project-link-icon">📦</span> View Code
+            </a>
+          </div>
+          <div class="project-footer">
+            <span class="project-badge">Computer Vision · Edge</span>
+            <span>Aug 2025 – Nov 2025</span>
+          </div>
+        </article>
+
+        <!-- High Voltage Amplifiers -->
+        <article class="project-card">
+          <div class="project-label">Power Electronics</div>
+          <div class="project-title">High-Voltage Amplifier Design for Sensors & Actuators</div>
+          <div class="project-role">Power & Analog Designer</div>
+          <p class="project-desc">
+            Designed high-voltage amplifiers for driving capacitive sensors and piezoelectric actuators, focusing on linearity, slew rate, thermal performance, and stability. Used SPICE simulations to validate transient response and safe-operating regions before prototyping.
+          </p>
+          <div class="project-tech">
+            <span class="tech-pill">HV Amplifiers</span>
+            <span class="tech-pill">SPICE Simulation</span>
+            <span class="tech-pill">Analog Design</span>
+            <span class="tech-pill">Thermal / SOA</span>
+            <span class="tech-pill">EMI Considerations</span>
+          </div>
+          <div class="project-links">
+            <a class="project-link-btn" href="https://github.com/YOUR-USERNAME/hv-amplifier-notes" target="_blank" rel="noopener noreferrer">
+              <span class="project-link-icon">📄</span> Design Notes
+            </a>
+          </div>
+          <div class="project-footer">
+            <span class="project-badge">High Voltage · Analog</span>
+            <span>Design & Lab Prototyping</span>
+          </div>
+        </article>
+
+        <!-- DC-DC Converters -->
+        <article class="project-card">
+          <div class="project-label">Power Electronics</div>
+          <div class="project-title">DC-DC Converter Prototypes (Boost / Flyback / Forward)</div>
+          <div class="project-role">Converter Design & Test</div>
+          <p class="project-desc">
+            Built 50–200 W converter prototypes for battery-based systems. Sized magnetics, selected MOSFETs and diodes, implemented snubbers, and tuned feedback compensation. Characterized efficiency and thermal behavior across load conditions.
+          </p>
+          <div class="project-tech">
+            <span class="tech-pill">Boost / Flyback</span>
+            <span class="tech-pill">Gate Driving</span>
+            <span class="tech-pill">Transformer Design</span>
+            <span class="tech-pill">Snubber Circuits</span>
+            <span class="tech-pill">Bode / Compensation</span>
+          </div>
+          <div class="project-links">
+            <a class="project-link-btn" href="https://github.com/YOUR-USERNAME/dcdc-prototypes" target="_blank" rel="noopener noreferrer">
+              <span class="project-link-icon">📦</span> View Code / Schematics
+            </a>
+          </div>
+          <div class="project-footer">
+            <span class="project-badge">Converters · Magnetics</span>
+            <span>Lab & Simulation</span>
+          </div>
+        </article>
+
+        <!-- IoT Node -->
+        <article class="project-card">
+          <div class="project-label">IoT & Sensing</div>
+          <div class="project-title">Raspberry Pi IoT Node for Environment Monitoring</div>
+          <div class="project-role">IoT & Cloud Integration</div>
+          <p class="project-desc">
+            Implemented an edge node using ultrasonic and light sensors to monitor space occupancy and lighting conditions. Data is sent through a lightweight messaging pipeline and visualized on a dashboard with optional email alerts.
+          </p>
+          <div class="project-tech">
+            <span class="tech-pill">Raspberry Pi</span>
+            <span class="tech-pill">Python</span>
+            <span class="tech-pill">GPIO Sensors</span>
+            <span class="tech-pill">MQTT / HTTP</span>
+            <span class="tech-pill">Dashboards</span>
+          </div>
+          <div class="project-links">
+            <a class="project-link-btn" href="https://github.com/YOUR-USERNAME/iot-env-node" target="_blank" rel="noopener noreferrer">
+              <span class="project-link-icon">📦</span> View Code
+            </a>
+          </div>
+          <div class="project-footer">
+            <span class="project-badge">IoT · Edge</span>
+            <span>Prototype</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="section-header">
+        <h2 class="section-title">Contact</h2>
+        <p class="section-subtitle">Let’s talk about hardware, embedded, or power roles.</p>
+      </div>
+
+      <div class="contact-card">
+        <div>
+          <div class="badge">
+            <span class="badge-dot"></span>
+            Open to new opportunities
+          </div>
+          <p>
+            I’m looking for roles where I can work close to the hardware:
+            embedded systems, power electronics, BMS, or IoT/edge compute.
+            If your team ships things that plug into the wall, sit in a rack,
+            or spin a motor, I’d love to talk.
+          </p>
+
+          <div class="contact-details">
+            <span>
+              <span class="contact-label">Email</span>
+              <span class="contact-value">
+                <a href="mailto:ahmedkhirawi1@outlook.com">ahmedkhirawi1@outlook.com</a>
+              </span>
+            </span>
+            <span>
+              <span class="contact-label">Phone</span>
+              <span class="contact-value">
+                <a href="tel:+16824013351">(682) 401-3351</a>
+              </span>
+            </span>
+            <span>
+              <span class="contact-label">LinkedIn</span>
+              <span class="contact-value">
+                <a href="https://www.linkedin.com/in/ahmed-khirawi" target="_blank" rel="noopener noreferrer">
+                  linkedin.com/in/ahmed-khirawi
+                </a>
+              </span>
+            </span>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="font-size:0.95rem;text-transform:uppercase;letter-spacing:0.13em;color:var(--text);margin-bottom:0.5rem;">
+            What I’m especially interested in
+          </h3>
+          <ul style="font-size:0.88rem;color:var(--text);opacity:0.9;line-height:1.6;margin-left:1rem;">
+            <li>Embedded hardware roles working with microcontrollers, SBCs, and real-time firmware.</li>
+            <li>Power electronics and high-voltage systems (converters, drivers, amplifiers).</li>
+            <li>IoT and edge compute architectures that combine sensors, networking, and analytics.</li>
+            <li>Teams that appreciate hands-on lab work, scopes, and boot-on-the-ground testing.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© <strong>Ahmed Khirawi</strong> · Electrical & Embedded Systems Engineer</span>
+    <span>Built with HTML & CSS · Ready for GitHub Pages / Netlify deployment</span>
+  </footer>
+
+  <script>
+    // Theme toggle with localStorage
+    (function() {
+      const root = document.documentElement;
+      const btn = document.getElementById('theme-toggle');
+      const icon = document.getElementById('theme-toggle-icon');
+      const label = document.getElementById('theme-toggle-label');
+
+      const stored = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+      let theme = stored || (prefersDark ? 'dark' : 'dark'); // default dark
+
+      function applyTheme(t) {
+        if (t === 'light') {
+          root.setAttribute('data-theme', 'light');
+          icon.textContent = '☀';
+          label.textContent = 'Light';
+        } else {
+          root.removeAttribute('data-theme');
+          icon.textContent = '☾';
+          label.textContent = 'Dark';
+        }
+        localStorage.setItem('theme', t);
+      }
+
+      applyTheme(theme);
+
+      btn.addEventListener('click', () => {
+        theme = theme === 'dark' ? 'light' : 'dark';
+        applyTheme(theme);
+      });
+    })();
+  </script>
+</body>
+</html>
